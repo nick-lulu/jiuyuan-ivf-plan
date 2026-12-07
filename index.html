@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>上海九院辅助生殖科 · 王瑶主任就诊纪要与行动计划</title>
+  <title>医院就诊与医疗档案总库 · 上海九院辅助生殖科</title>
   <style>
     :root {
       --bg-page: #F8FAFC;
@@ -15,6 +15,7 @@
       --border-light: #E2E8F0;
       --border-strong: #CBD5E1;
 
+      --navy: #0F172A;
       --brand-teal: #0F766E;
       --brand-teal-light: #F0FDFA;
       --brand-teal-border: #CCFBF1;
@@ -35,14 +36,10 @@
       --radius-md: 12px;
       --radius-sm: 8px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.03);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
@@ -50,219 +47,206 @@
       color: var(--text-primary);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      padding: 36px 20px 72px;
+      padding-bottom: 72px;
     }
 
-    .container {
-      max-width: 960px;
+    /* Sticky Top Navigation & Category Tabs */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .top-bar-inner {
+      max-width: 1020px;
       margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    /* Header */
-    .header {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0F766E, #0EA5E9);
+    }
+
+    .tab-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-nav::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .tab-pill-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--alert-rose);
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active .tab-pill-badge {
+      background: #FDA4AF;
+      color: #881337;
+    }
+
+    .print-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .print-btn:hover { background: var(--bg-subtle); }
+
+    /* Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 0;
+    }
+
+    /* Compact Archive Header */
+    .header-card {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 32px 36px;
+      padding: 26px 30px;
       box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       position: relative;
       overflow: hidden;
     }
 
-    .header::before {
+    .header-card::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 4px;
       background: linear-gradient(90deg, #0F766E 0%, #0EA5E9 100%);
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      flex-wrap: wrap;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--brand-teal);
       background: var(--brand-teal-light);
       border: 1px solid var(--brand-teal-border);
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: 26px;
-      font-weight: 700;
+      font-size: 24px;
+      font-weight: 750;
       letter-spacing: -0.02em;
       color: var(--text-primary);
-      line-height: 1.3;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .subtitle {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text-secondary);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      border: 1px solid var(--border-light);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover {
-      background: var(--bg-subtle);
-      border-color: var(--border-strong);
-    }
-
-    .btn-primary {
-      background: var(--text-primary);
-      color: #FFFFFF;
-      border-color: var(--text-primary);
-    }
-
-    .btn-primary:hover {
-      background: #1E293B;
-      border-color: #1E293B;
     }
 
     .meta-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px 28px;
-      margin-top: 22px;
-      padding-top: 18px;
+      gap: 14px 24px;
+      margin-top: 18px;
+      padding-top: 15px;
       border-top: 1px solid var(--border-light);
       font-size: 13px;
-      color: var(--text-secondary);
     }
 
-    .meta-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .meta-item { display: flex; gap: 5px; }
+    .meta-label { color: var(--text-muted); }
+    .meta-value { font-weight: 650; color: var(--text-primary); }
 
-    .meta-label {
-      color: var(--text-muted);
-    }
+    /* Tab Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
-    .meta-value {
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    /* Key Assessment Metrics */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .metric-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .metric-card.urgent {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F8 100%);
-      border-color: var(--alert-rose-border);
-    }
-
-    .metric-card.caution {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF5 100%);
-      border-color: var(--alert-amber-border);
-    }
-
-    .metric-card.strategy {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F4FDFB 100%);
-      border-color: var(--brand-teal-border);
-    }
-
-    .metric-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .metric-value {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .metric-card.urgent .metric-value { color: var(--alert-rose); }
-    .metric-card.caution .metric-value { color: var(--alert-amber); }
-    .metric-card.strategy .metric-value { color: var(--brand-teal); }
-
-    .metric-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    /* Section Styles */
+    /* Section Card */
     .section {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 28px 32px;
+      padding: 26px 28px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       gap: 12px;
       flex-wrap: wrap;
     }
 
     .section-title {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 17.5px;
+      font-weight: 750;
       color: var(--text-primary);
       display: flex;
       align-items: center;
@@ -278,52 +262,208 @@
       border-radius: 7px;
       background: var(--bg-subtle);
       color: var(--text-primary);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Quote Callout */
-    .doctor-quote {
-      background: var(--bg-subtle);
-      border-left: 3.5px solid var(--brand-teal);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 14px 18px;
-      margin-bottom: 22px;
-      font-size: 14px;
+    /* Alert Banner */
+    .sat-alert {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FFFBEB 100%);
+      border: 1px solid #FECDD3;
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .sat-alert-title {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--alert-rose);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sat-alert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .sat-pill {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #FDE68A;
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .sat-pill strong {
+      display: block;
       color: var(--text-primary);
+      margin-bottom: 2px;
+      font-size: 13.5px;
     }
 
-    .doctor-quote strong {
-      color: var(--brand-teal);
-    }
-
-    /* Advice Cards Grid */
-    .advice-grid {
+    /* Checkup Columns */
+    .two-col {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
-    .advice-card {
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .sub-card {
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
       padding: 18px 20px;
       background: #FFFFFF;
-      transition: border-color 0.15s ease;
     }
 
-    .advice-card:hover {
-      border-color: var(--border-strong);
+    .sub-card.female { border-top: 3px solid #E11D48; }
+    .sub-card.male { border-top: 3px solid #0284C7; }
+
+    .sub-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
+
+    .sub-group {
+      margin-bottom: 12px;
+    }
+
+    .sub-group:last-child { margin-bottom: 0; }
+
+    .sub-group-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand-teal);
+      margin-bottom: 4px;
+    }
+
+    .sub-group p, .sub-group li {
+      font-size: 13.2px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .highlight-mark {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 650;
+    }
+
+    /* Clean Data Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .data-table th, .data-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .data-table tr.row-highlight td {
+      background: #FFFDF5;
+    }
+
+    .loc-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--info-blue-bg);
+      color: var(--info-blue);
+      white-space: nowrap;
+    }
+
+    .loc-badge.sat {
+      background: var(--alert-rose-bg);
+      color: var(--alert-rose);
+    }
+
+    .loc-badge.teal {
+      background: var(--brand-teal-light);
+      color: var(--brand-teal);
+    }
+
+    /* Metrics & Advice (Tab 2) */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-card.urgent { background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F8 100%); border-color: var(--alert-rose-border); }
+    .metric-card.caution { background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF5 100%); border-color: var(--alert-amber-border); }
+    .metric-card.strategy { background: linear-gradient(180deg, #FFFFFF 0%, #F4FDFB 100%); border-color: var(--brand-teal-border); }
+
+    .metric-label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .metric-value { font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+    .metric-card.urgent .metric-value { color: var(--alert-rose); }
+    .metric-card.caution .metric-value { color: var(--alert-amber); }
+    .metric-card.strategy .metric-value { color: var(--brand-teal); }
+    .metric-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+    .doctor-quote {
+      background: var(--bg-subtle);
+      border-left: 3.5px solid var(--brand-teal);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 13.8px;
+    }
+
+    .doctor-quote strong { color: var(--brand-teal); }
 
     .advice-tag {
       display: inline-block;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .tag-teal { background: var(--brand-teal-light); color: var(--brand-teal); }
@@ -331,566 +471,615 @@
     .tag-amber { background: var(--alert-amber-bg); color: var(--alert-amber); }
     .tag-blue { background: var(--info-blue-bg); color: var(--info-blue); }
 
-    .advice-card h3 {
-      font-size: 15px;
-      font-weight: 650;
-      margin-bottom: 6px;
-      color: var(--text-primary);
-    }
+    /* Checklist (Tab 3) */
+    .progress-wrap { display: flex; align-items: center; gap: 10px; }
+    .progress-text { font-size: 13px; font-weight: 700; color: var(--brand-teal); font-variant-numeric: tabular-nums; }
+    .progress-track { width: 130px; height: 8px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--brand-teal); transition: width 0.25s ease; }
 
-    .advice-card p {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.6;
+    .reset-btn {
+      font-size: 12px; padding: 4px 10px; border-radius: 6px;
+      border: 1px solid var(--border-light); background: #FFFFFF; color: var(--text-secondary); cursor: pointer;
     }
+    .reset-btn:hover { background: var(--bg-subtle); }
 
-    /* Progress Bar */
-    .progress-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .progress-text {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--brand-teal);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .progress-track {
-      width: 140px;
-      height: 8px;
-      background: var(--bg-subtle);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--brand-teal);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    /* Action Phases */
-    .phase-block {
-      margin-bottom: 22px;
-    }
-
-    .phase-block:last-child {
-      margin-bottom: 0;
-    }
-
+    .phase-block { margin-bottom: 20px; }
+    .phase-block:last-child { margin-bottom: 0; }
     .phase-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--border-light);
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px dashed var(--border-light);
     }
+    .phase-title { font-size: 14.5px; font-weight: 700; }
+    .phase-badge { font-size: 11.5px; font-weight: 650; padding: 2px 9px; border-radius: 999px; }
 
-    .phase-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .phase-badge {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .badge-now { background: var(--alert-rose-bg); color: var(--alert-rose); }
-    .badge-urgent { background: var(--alert-amber-bg); color: var(--alert-amber); }
-    .badge-daily { background: var(--brand-teal-light); color: var(--brand-teal); }
-    .badge-cycle { background: var(--info-blue-bg); color: var(--info-blue); }
-
-    .task-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .task-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .task-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 13px 16px;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      background: #FFFFFF;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 15px; border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm); background: #FFFFFF; cursor: pointer;
     }
-
-    .task-item:hover {
-      background: #FAFBFD;
-      border-color: var(--border-strong);
-    }
-
-    .task-item.completed {
-      background: #F8FAFC;
-      border-color: #E2E8F0;
-    }
-
-    .task-item.completed .task-title {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    .task-item.completed .task-detail {
-      color: #94A3B8;
-    }
+    .task-item:hover { background: #FAFBFD; border-color: var(--border-strong); }
+    .task-item.completed { background: #F8FAFC; }
+    .task-item.completed .task-title { text-decoration: line-through; color: var(--text-muted); }
+    .task-item.completed .task-detail { color: #94A3B8; }
 
     .task-checkbox {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 18px;
-      height: 18px;
-      min-width: 18px;
-      border: 1.8px solid #94A3B8;
-      border-radius: 5px;
-      margin-top: 2px;
-      cursor: pointer;
-      position: relative;
-      transition: all 0.15s ease;
-      background: #FFFFFF;
+      appearance: none; -webkit-appearance: none;
+      width: 18px; height: 18px; min-width: 18px;
+      border: 1.8px solid #94A3B8; border-radius: 5px; margin-top: 2px;
+      cursor: pointer; position: relative; background: #FFFFFF;
     }
-
-    .task-checkbox:checked {
-      background: var(--brand-teal);
-      border-color: var(--brand-teal);
-    }
-
+    .task-checkbox:checked { background: var(--brand-teal); border-color: var(--brand-teal); }
     .task-checkbox:checked::after {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 2px;
-      width: 4.5px;
-      height: 8.5px;
-      border: solid #FFFFFF;
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg);
+      content: ""; position: absolute; left: 5px; top: 2px;
+      width: 4.5px; height: 8.5px; border: solid #FFFFFF;
+      border-width: 0 2px 2px 0; transform: rotate(45deg);
     }
+    .task-title { font-size: 14px; font-weight: 650; display: block; margin-bottom: 2px; }
+    .task-detail { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
 
-    .task-content {
-      flex: 1;
-    }
-
-    .task-title {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 3px;
-      display: block;
-    }
-
-    .task-detail {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    .task-detail strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* Reference Grid */
-    .ref-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .ref-card {
+    /* Archive Cards (Tab 4) */
+    .archive-card {
       background: var(--bg-subtle);
       border-radius: var(--radius-md);
       padding: 16px 18px;
     }
-
-    .ref-card h4 {
-      font-size: 13.5px;
-      font-weight: 700;
+    .archive-card h4 {
+      font-size: 14px; font-weight: 700; margin-bottom: 10px;
       color: var(--text-primary);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
-
-    .ref-card ul {
-      list-style: none;
-      font-size: 13px;
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .archive-card ul {
+      list-style: none; display: flex; flex-direction: column; gap: 7px;
+      font-size: 13px; color: var(--text-secondary);
     }
+    .archive-card li { position: relative; padding-left: 12px; }
+    .archive-card li::before { content: "•"; position: absolute; left: 0; color: var(--brand-teal); font-weight: 700; }
 
-    .ref-card li {
-      position: relative;
-      padding-left: 12px;
+    .status-dot {
+      display: inline-block; font-size: 11px; font-weight: 650;
+      padding: 1px 7px; border-radius: 999px; margin-left: 4px;
     }
+    .st-done { background: var(--brand-teal-light); color: var(--brand-teal); }
+    .st-pending { background: var(--alert-amber-bg); color: var(--alert-amber); }
 
-    .ref-card li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--brand-teal);
-      font-weight: bold;
-    }
-
-    /* Footer */
     .footer {
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-light);
+      text-align: center; font-size: 12.5px; color: var(--text-muted);
+      margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-light);
     }
 
-    /* Responsive */
-    @media (max-width: 768px) {
-      body { padding: 18px 14px 48px; }
-      .header { padding: 24px 20px; }
-      .section { padding: 22px 18px; }
-      .metrics-grid, .advice-grid, .ref-grid {
-        grid-template-columns: 1fr;
-      }
-      h1 { font-size: 21px; }
+    @media (max-width: 820px) {
+      .sat-alert-grid, .two-col, .three-col, .metrics-grid { grid-template-columns: 1fr; }
+      .header-card { padding: 22px 18px; }
+      .section { padding: 20px 16px; }
+      .data-table { display: block; overflow-x: auto; }
     }
 
-    /* Print */
     @media print {
-      body {
-        background: #FFFFFF;
-        padding: 0;
-      }
-      .header, .section, .metric-card {
-        box-shadow: none;
-        break-inside: avoid;
-      }
-      .header-actions {
-        display: none;
-      }
-      .task-item {
-        break-inside: avoid;
-      }
+      .top-bar, .reset-btn { display: none; }
+      .tab-panel { display: block !important; }
+      body { background: #FFFFFF; padding: 0; }
+      .header-card, .section, .sub-card, .metric-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
 
-    <!-- Header -->
-    <header class="header">
-      <div class="header-top">
-        <div>
-          <div class="eyebrow">医疗面诊纪要 · IVF 推进方案</div>
-          <h1>上海九院辅助生殖科 · 王瑶主任建议与行动清单</h1>
-          <p class="subtitle">基于 2026 年 11 月面诊录音整理，涵盖病情评估、核心治疗方针与分阶段执行步骤</p>
-        </div>
-        <div class="header-actions">
-          <button class="btn" id="resetBtn" title="重置勾选状态">重置进度</button>
-          <button class="btn btn-primary" onclick="window.print()">打印 / 导出 PDF</button>
-        </div>
+  <!-- Sticky Category Navigation -->
+  <nav class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>医院就诊与医疗档案总库</span>
       </div>
+      <div class="tab-nav" role="tablist">
+        <button class="tab-btn active" data-tab="checkup" role="tab" aria-selected="true">
+          周六体检详情 <span class="tab-pill-badge">12/12</span>
+        </button>
+        <button class="tab-btn" data-tab="consult" role="tab" aria-selected="false">
+          面诊纪要
+        </button>
+        <button class="tab-btn" data-tab="actions" role="tab" aria-selected="false">
+          全周期清单
+        </button>
+        <button class="tab-btn" data-tab="archive" role="tab" aria-selected="false">
+          医疗档案库
+        </button>
+      </div>
+      <button class="print-btn" onclick="window.print()">打印 / PDF</button>
+    </div>
+  </nav>
 
+  <main class="container">
+
+    <!-- Persistent Archive Header -->
+    <header class="header-card">
+      <div class="eyebrow">个人医疗档案中心 · 持续归档</div>
+      <h1>上海九院辅助生殖科 · 就诊记录、体检指南与档案</h1>
+      <p class="subtitle">集中管理每次就诊医嘱、检查项目、楼层流程、化验报告与全周期推进进度（已按分类归档）</p>
       <div class="meta-bar">
-        <div class="meta-item">
-          <span class="meta-label">就诊机构：</span>
-          <span class="meta-value">上海九院 · 辅助生殖科</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">主诊专家：</span>
-          <span class="meta-value">王瑶 主任</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">患者信息：</span>
-          <span class="meta-value">安雪梅（42岁）</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">来源文件：</span>
-          <span class="meta-value">面诊录音 #4 &amp; #5</span>
-        </div>
+        <div class="meta-item"><span class="meta-label">主诊医院：</span><span class="meta-value">上海九院（瞿溪路 500 号）</span></div>
+        <div class="meta-item"><span class="meta-label">主诊团队：</span><span class="meta-value">辅助生殖科 · 王瑶主任（6楼南一区）</span></div>
+        <div class="meta-item"><span class="meta-label">患者信息：</span><span class="meta-value">安雪梅（42岁 · AMH 0.019）</span></div>
+        <div class="meta-item"><span class="meta-label">最近更新：</span><span class="meta-value">2026-12-07（新增周六体检单）</span></div>
       </div>
     </header>
 
-    <!-- Top Key Metrics -->
-    <section class="metrics-grid" aria-label="核心病情评估">
-      <div class="metric-card urgent">
-        <div class="metric-label">
-          <span>卵巢储备评估</span>
-          <span>极高优先级</span>
-        </div>
-        <div class="metric-value">AMH 0.019</div>
-        <p class="metric-desc">常规 &lt; 1.2 即属功能低下，目前仅 0.019 ng/mL，属于极度衰退。预计 1–2 年内随时可能绝经，时间窗口极窄。</p>
-      </div>
+    <!-- ========================================================= -->
+    <!-- TAB 1: 周六体检详情 (初诊病人注意事项)                      -->
+    <!-- ========================================================= -->
+    <div class="tab-panel active" id="panel-checkup">
 
-      <div class="metric-card caution">
-        <div class="metric-label">
-          <span>客观成功率预期</span>
-          <span>理性认知</span>
-        </div>
-        <div class="metric-value">5% – 10%</div>
-        <p class="metric-desc">自然受孕概率极低；子宫条件尚可，难点在“种子”。试管可能面临空卵泡或取卵困难，需做好多次尝试的心理准备。</p>
-      </div>
-
-      <div class="metric-card strategy">
-        <div class="metric-label">
-          <span>核心治疗策略</span>
-          <span>双轨推进</span>
-        </div>
-        <div class="metric-value">中西医结合</div>
-        <p class="metric-desc">立即启动试管术前体检与建档，同步联合<strong>曙光医院中医主任</strong>中药调理 + 营养素辅助，抢在绝经前全力一搏。</p>
-      </div>
-    </section>
-
-    <!-- Section 1: Core Medical Advice -->
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">
-          <span class="section-num">01</span>
-          王瑶主任核心诊断与医学建议
-        </h2>
-      </div>
-
-      <div class="doctor-quote">
-        <strong>主任原话核心比喻：</strong>“现在就像秋天马上要进入冬天，谷子都要掉光了，必须赶紧<strong>抢收</strong>。千万不能休息躺平、犹豫观望，等到没有月经再想弄，就彻底没机会了。”
-      </div>
-
-      <div class="advice-grid">
-        <article class="advice-card">
-          <span class="advice-tag tag-rose">纠正用药误区</span>
-          <h3>既往孕酮类药物无法促排卵</h3>
-          <p>之前在长海医院开具的孕酮类药物，仅能制造撤退性出血（人工催经），<strong>无法改善卵巢功能，也不能促使卵泡发育</strong>。要获取卵子必须依靠生殖科特殊的促排卵方案。</p>
-        </article>
-
-        <article class="advice-card">
-          <span class="advice-tag tag-teal">双轨协同方案</span>
-          <h3>西医促排 + 曙光医院中医调理</h3>
-          <p>单靠西医卵巢反应差可能促不起来，单靠中医调理时间太慢耗不起。王主任亲自引荐<strong>上海曙光医院资深中医主任</strong>，通过补肾益气养血的中药协同减缓卵巢衰退。</p>
-        </article>
-
-        <article class="advice-card">
-          <span class="advice-tag tag-amber">日常抗衰辅助</span>
-          <h3>规范补充辅酶 Q10 与 DHEA</h3>
-          <p>主任形象比喻：这两种营养素就像<strong>“涂防晒霜”</strong>，不可能把已经衰老的卵巢逆转年轻，但可以帮助改善卵泡微环境，让卵巢走下坡路的速度慢一点。家中已有可继续服用。</p>
-        </article>
-
-        <article class="advice-card">
-          <span class="advice-tag tag-blue">跨科用药核查</span>
-          <h3>偏头痛止痛药需咨询专科医生</h3>
-          <p>针对长期服用偏头痛止痛药的问题，生殖科不跨科评估神经内科用药。<strong>务必仔细查阅药品说明书或咨询开药专科医生</strong>，明确备孕期及孕早期的禁用/慎用等级。</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Section 2: Interactive Action Plan -->
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">
-          <span class="section-num">02</span>
-          下一步行动清单（可点击勾选记录进度）
-        </h2>
-        <div class="progress-wrap">
-          <span class="progress-text" id="progressText">已完成 0 / 10</span>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
+      <!-- Saturday Urgent Callout -->
+      <div class="sat-alert">
+        <div class="sat-alert-title">🗓️ 本周六（2026年12月12日）上午体检重点提醒</div>
+        <div class="sat-alert-grid">
+          <div class="sat-pill">
+            <strong>⏰ 务必周六上午空腹到院</strong>
+            抽空腹血、尿常规、心电图仅限<strong>周六上午</strong>；男方精液周六 <code>8:30–15:00</code>。
+          </div>
+          <div class="sat-pill">
+            <strong>📍 周六心电图地点有变动！</strong>
+            平时在 10 号楼 4 楼，<strong>周六改在新门诊大楼 2 楼</strong>，别跑错楼！
+          </div>
+          <div class="sat-pill">
+            <strong>🧬 染色体第一时间先抽</strong>
+            去 <strong>3 号楼 6 楼分子诊断室</strong>抽血，需 <strong>21 个工作日</strong>出报告（最耗时）。
           </div>
         </div>
       </div>
 
-      <!-- Phase 1 -->
-      <div class="phase-block">
-        <div class="phase-header">
-          <span class="phase-title">阶段一 · 微信建联与专家对接</span>
-          <span class="phase-badge badge-now">立即执行</span>
+      <!-- Checkup Items -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">01</span>夫妻双方体检项目明细（有效期：1 年）</h2>
         </div>
-        <ul class="task-list">
-          <li class="task-item">
-            <input type="checkbox" class="task-checkbox" data-id="t1" />
-            <div class="task-content">
-              <span class="task-title">向王瑶主任发送真实姓名</span>
-              <p class="task-detail">在微信中直接发送真名<strong>“安雪梅”</strong>（勿用网名或昵称），方便主任备注建档并拉入后续沟通群。</p>
-            </div>
-          </li>
-          <li class="task-item">
-            <input type="checkbox" class="task-checkbox" data-id="t2" />
-            <div class="task-content">
-              <span class="task-title">添加小助理微信，加入九院病人管理群</span>
-              <p class="task-detail">主任个人微信不回复日常问诊；日常流程与同类型病例参考可在病友群交流，专业病情咨询请通过<strong>“好大夫在线”</strong>向王主任提问。</p>
-            </div>
-          </li>
-          <li class="task-item">
-            <input type="checkbox" class="task-checkbox" data-id="t3" />
-            <div class="task-content">
-              <span class="task-title">对接曙光医院中医主任，预约中药调理</span>
-              <p class="task-detail">待王主任拉进中医主任群后，第一时间询问其<strong>出诊时间</strong>，尽快挂号就诊，开启中西医结合调理。</p>
-            </div>
-          </li>
-        </ul>
-      </div>
 
-      <!-- Phase 2 -->
-      <div class="phase-block">
-        <div class="phase-header">
-          <span class="phase-title">阶段二 · 夫妻全套试管术前体检</span>
-          <span class="phase-badge badge-urgent">最耗时 · 报告需等 1 个月</span>
+        <div class="two-col">
+          <!-- Female -->
+          <div class="sub-card female">
+            <h3>👩 女方检查项目 <span style="font-size:12px;color:#E11D48;font-weight:600;">需空腹</span></h3>
+            <div class="sub-group">
+              <div class="sub-group-title">一、女方血液检查</div>
+              <p>
+                • 常规与生化：血常规、<span class="highlight-mark">血型 (ABO+RH)</span>、肝肾功能、空腹血糖、出凝血功能指标 (PT/APTT/纤维蛋白原)<br/>
+                • 传染性指标：乙肝 (二对半)、丙肝 (HCV)、艾滋病 (HIV)、梅毒 (TPPA)<br/>
+                • 遗传学检查：<span class="highlight-mark">常规染色体</span>（3号楼6楼抽血）<br/>
+                • 卵巢功能评估：AMH
+              </p>
+            </div>
+            <div class="sub-group">
+              <div class="sub-group-title">二、女方阴道分泌物检查</div>
+              <p>白带常规；支原体、衣原体、淋球菌检查；宫颈薄层细胞检查 (TCT) 或宫颈刮片检查。<br/><span style="color:#64748B;">* 采样后需自行送至 1 楼检验科送样。</span></p>
+            </div>
+            <div class="sub-group">
+              <div class="sub-group-title">三、其它检查</div>
+              <p>尿常规、心电图检查、妇科 B 超（需 1–3 个月内有效）。</p>
+            </div>
+          </div>
+
+          <!-- Male -->
+          <div class="sub-card male">
+            <h3>👨 男方检查项目 <span style="font-size:12px;color:#0284C7;font-weight:600;">需空腹 + 禁欲 2–7 天</span></h3>
+            <div class="sub-group">
+              <div class="sub-group-title">四、男方血液检查</div>
+              <p>
+                • 常规与生化：血常规、<span class="highlight-mark">血型 (ABO+RH)</span>、肝肾功能、空腹血糖、出凝血功能指标 (PT/APTT/纤维蛋白原)<br/>
+                • 传染性指标：乙肝 (二对半)、丙肝 (HCV)、艾滋病 (HIV)、梅毒 (TPPA)<br/>
+                • 遗传学检查：<span class="highlight-mark">常规染色体</span>（3号楼6楼抽血）
+              </p>
+            </div>
+            <div class="sub-group">
+              <div class="sub-group-title">五、男方精液检查（必须九院辅助生殖科检查）</div>
+              <p>精液常规 + 精子形态学检查；精浆支原体、衣原体、淋球菌检查。<br/><span style="color:#64748B;">* 地点：6 楼中间；周六检查时间 8:30–15:00。</span></p>
+            </div>
+            <div class="sub-group">
+              <div class="sub-group-title">六、其它检查</div>
+              <p>尿常规（新门诊一楼）。</p>
+            </div>
+          </div>
         </div>
-        <ul class="task-list">
-          <li class="task-item">
-            <input type="checkbox" class="task-checkbox" data-id="t4" />
-            <div class="task-content">
-              <span class="task-title">女方空腹前往九院开单并完成抽血体检</span>
-              <p class="task-detail">建议在<strong>周一、周三、周四上午空腹</strong>挂生殖科号来院开单（避开王主任休息日及周六停诊时段），半天即可做完。</p>
-            </div>
-          </li>
-          <li class="task-item">
-            <input type="checkbox" class="task-checkbox" data-id="t5" />
-            <div class="task-content">
-              <span class="task-title">男方完成术前抽血与精液常规检查</span>
-              <p class="task-detail">周一至周六均可前往完成；精液检查需提前<strong>排精后禁欲 2–7 天</strong>。</p>
-            </div>
-          </li>
-          <li class="task-item">
-            <input type="checkbox" class="task-checkbox" data-id="t6" />
-            <div class="task-content">
-              <span class="task-title">追踪染色体等长周期化验报告</span>
-              <p class="task-detail"><strong>染色体报告需约 1 个月出具</strong>，因此务必越早抽血越好，抢出等待周期。注：常规体检有效期 1 年，血型和染色体终身有效。</p>
-            </div>
-          </li>
-        </ul>
-      </div>
+      </section>
 
-      <!-- Phase 3 -->
-      <div class="phase-block">
-        <div class="phase-header">
-          <span class="phase-title">阶段三 · 日常营养干预与用药核查</span>
-          <span class="phase-badge badge-daily">每日坚持</span>
+      <!-- Floor & Route Guide -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">02</span>九院院内体检楼层动线与时间表</h2>
         </div>
-        <ul class="task-list">
-          <li class="task-item">
-            <input type="checkbox" class="task-checkbox" data-id="t7" />
-            <div class="task-content">
-              <span class="task-title">规律服用辅酶 Q10 与 DHEA + 中药</span>
-              <p class="task-detail">按医嘱每日坚持服用抗氧化营养品，并配合曙光医院中药方剂，同时保证规律作息、不熬夜。</p>
-            </div>
-          </li>
-          <li class="task-item">
-            <input type="checkbox" class="task-checkbox" data-id="t8" />
-            <div class="task-content">
-              <span class="task-title">确认偏头痛止痛药的备孕安全性</span>
-              <p class="task-detail">核对现用止痛药说明书，或挂神经内科确认备孕及促排期间的安全替代方案。</p>
-            </div>
-          </li>
-        </ul>
-      </div>
 
-      <!-- Phase 4 -->
-      <div class="phase-block">
-        <div class="phase-header">
-          <span class="phase-title">阶段四 · 正式建档与进周促排</span>
-          <span class="phase-badge badge-cycle">体检齐备后启动</span>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>地点 / 楼层</th>
+              <th>对应检查项目</th>
+              <th>时间 / 特别说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="loc-badge">新门诊 1 楼</span><br/><span style="font-size:11.5px;color:#64748B;">瞿溪路 500 号</span></td>
+              <td>激素血、<strong>双方空腹血</strong>、尿常规</td>
+              <td>周一至周五全天、<strong>周六上午</strong></td>
+            </tr>
+            <tr class="row-highlight">
+              <td><span class="loc-badge sat">新门诊 2 楼（周六）</span><br/><span style="font-size:11.5px;color:#64748B;">平时：10号楼 4楼</span></td>
+              <td><strong>女方心电图</strong></td>
+              <td>周一至周五全天、<strong>周六上午（当场出报告）</strong></td>
+            </tr>
+            <tr class="row-highlight">
+              <td><span class="loc-badge sat">3 号楼 6 楼</span><br/><span style="font-size:11.5px;color:#64748B;">分子诊断室</span></td>
+              <td><strong>夫妻双方常规染色体抽血</strong></td>
+              <td><strong>21 个工作日</strong>出结果（新门诊一楼便民中心取）</td>
+            </tr>
+            <tr>
+              <td><span class="loc-badge teal">6 楼南一区</span></td>
+              <td><strong>女方 B 超、衣支淋及 TCT / 白带检查</strong></td>
+              <td><strong>王医生（王瑶）</strong>/ 蔡医生 / 林医生 / 芦医生 / 陈医生 / 郜医生<br/><span style="font-size:12px;color:#64748B;">（注：7楼南区为叶/朱医生；6楼南二区为汪/张/郭/洪/梁医生）</span></td>
+            </tr>
+            <tr>
+              <td><span class="loc-badge">1 楼检验科</span></td>
+              <td>女方分泌物（衣支淋及白带）送样</td>
+              <td>采样后<strong>自行送样</strong>至 1 楼检验科</td>
+            </tr>
+            <tr>
+              <td><span class="loc-badge">6 楼中间</span></td>
+              <td><strong>男方精液检查</strong></td>
+              <td>周一至周六 <strong>8:30–15:00</strong>；周日 9:30–11:30</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Report Pickup & Archiving Rules -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">03</span>取报告周期与后续建档、复诊规则</h2>
         </div>
-        <ul class="task-list">
-          <li class="task-item">
-            <input type="checkbox" class="task-checkbox" data-id="t9" />
-            <div class="task-content">
-              <span class="task-title">备齐夫妻建档所需全部证件与复印件</span>
-              <p class="task-detail">提前准备好：<strong>结婚证原件 + 复印件</strong>、<strong>夫妻双方身份证原件 + 复印件</strong>、所有纸质体检报告。</p>
-            </div>
-          </li>
-          <li class="task-item">
-            <input type="checkbox" class="task-checkbox" data-id="t10" />
-            <div class="task-content">
-              <span class="task-title">女方月经第 2–4 天夫妻同赴九院进周</span>
-              <p class="task-detail">月经见红起算第 2、3 或 4 天，携齐全部材料到院建档，由医生评估基础卵泡并正式开启促排用药。</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
 
-    <!-- Section 3: Practical Quick Reference -->
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">
-          <span class="section-num">03</span>
-          就诊实用备忘
-        </h2>
-      </div>
+        <div class="two-col" style="margin-bottom:16px;">
+          <div class="sub-card">
+            <h3>📄 各项报告领取地点与时间</h3>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.2px;color:var(--text-secondary);">
+              <li>• <strong>心电图</strong>：<strong>当场</strong>出报告</li>
+              <li>• <strong>精液报告</strong>：<strong>1 周</strong>出结果 → <strong>7 楼自助机</strong>打印</li>
+              <li>• <strong>宫颈 TCT</strong>：<strong>1 周</strong>出结果 → <strong>新大楼一楼便民中心</strong>（周一至周六）</li>
+              <li>• <strong>常规染色体</strong>：<strong>21 个工作日</strong>出结果 → <strong>新门诊一楼便民中心</strong>取报告</li>
+              <li>• <strong>其他化验</strong>：按检验科回执单时间 → <strong>自助报告打印机</strong>（周一至周六）</li>
+            </ul>
+          </div>
 
-      <div class="ref-grid">
-        <div class="ref-card">
-          <h4>门诊与体检时间</h4>
-          <ul>
-            <li>女方开单/体检：优先<strong>周一、三、四上午</strong>（空腹）</li>
-            <li>男方体检：周一至周六均可</li>
-            <li>注意避开王主任周六及休息日停诊时间</li>
+          <div class="sub-card">
+            <h3>🪪 建档证件与电子亮证要求</h3>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.2px;color:var(--text-secondary);">
+              <li>• <strong>结婚证原件 + 复印件</strong>：复印<strong>登记员页 + 照片页</strong>，<strong>2 本结婚证都要复印</strong>！</li>
+              <li>• <strong>双方身份证原件 + 复印件</strong>：男女身份证<strong>正反面各复印一页</strong>。</li>
+              <li>• <strong>结婚证双方电子亮证</strong>：提前在支付宝「国家政务平台」或「随申办 / 全国省级政务服务 APP」申请关联绑定。</li>
+              <li>• <strong>建档流程</strong>：夫妻同来挂号找医生审核报告 → 带齐两证原件复印件 + 全部报告（有输卵管手术史带记录）→ <strong>7 楼登记建档</strong>（采指纹 + 拍照）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <div class="archive-card">
+            <h4>📅 进周复诊时间</h4>
+            <ul>
+              <li>建好档案后，女方<strong>月经在身上第 3 天（2–4 天）</strong>来院抽血 + B 超，正式进周用药。</li>
+            </ul>
+          </div>
+          <div class="archive-card">
+            <h4>👨 男方至少就诊 3 次</h4>
+            <ul>
+              <li>第 1 次：初诊当天体检（本周六）</li>
+              <li>第 2 次：夫妻建档（录指纹/拍照）</li>
+              <li>第 3 次：取卵当天取精</li>
+            </ul>
+          </div>
+          <div class="archive-card">
+            <h4>📱 必关官方公众号</h4>
+            <ul>
+              <li><strong><code>9院IVF</code></strong>：生殖科专属流程与高效就诊指南</li>
+              <li><strong><code>上海第九人民医院</code></strong>：挂号、缴费与查报告</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 面诊纪要 (王瑶主任建议)                              -->
+    <!-- ========================================================= -->
+    <div class="tab-panel" id="panel-consult">
+
+      <section class="metrics-grid" aria-label="核心病情评估">
+        <div class="metric-card urgent">
+          <div class="metric-label"><span>卵巢储备评估</span><span>极高优先级</span></div>
+          <div class="metric-value">AMH 0.019</div>
+          <p class="metric-desc">常规 &lt; 1.2 即属功能低下，目前仅 0.019 ng/mL，属于极度衰退。预计 1–2 年内随时可能绝经，时间窗口极窄。</p>
+        </div>
+
+        <div class="metric-card caution">
+          <div class="metric-label"><span>客观成功率预期</span><span>理性认知</span></div>
+          <div class="metric-value">5% – 10%</div>
+          <p class="metric-desc">自然受孕概率极低；子宫条件尚可，难点在“种子”。试管可能面临空卵泡或取卵困难，需做好多次尝试的心理准备。</p>
+        </div>
+
+        <div class="metric-card strategy">
+          <div class="metric-label"><span>核心治疗策略</span><span>双轨推进</span></div>
+          <div class="metric-value">中西医结合</div>
+          <p class="metric-desc">立即启动试管术前体检与建档，同步联合<strong>曙光医院中医主任</strong>中药调理 + 营养素辅助，抢在绝经前全力一搏。</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">01</span>2026-11-30 · 上海九院王瑶主任初诊纪要</h2>
+          <span class="loc-badge teal">来源：面诊录音 #4 &amp; #5</span>
+        </div>
+
+        <div class="doctor-quote">
+          <strong>主任原话核心比喻：</strong>“现在就像秋天马上要进入冬天，谷子都要掉光了，必须赶紧<strong>抢收</strong>。千万不能休息躺平、犹豫观望，等到没有月经再想弄，就彻底没机会了。”
+        </div>
+
+        <div class="two-col">
+          <article class="sub-card">
+            <span class="advice-tag tag-rose">纠正用药误区</span>
+            <h3 style="margin-bottom:6px;">既往孕酮类药物无法促排卵</h3>
+            <p style="font-size:13.3px;color:var(--text-secondary);">之前在长海医院开具的孕酮类药物，仅能制造撤退性出血（人工催经），<strong>无法改善卵巢功能，也不能促使卵泡发育</strong>。获取卵子必须依靠生殖科特殊的促排卵方案。</p>
+          </article>
+
+          <article class="sub-card">
+            <span class="advice-tag tag-teal">双轨协同方案</span>
+            <h3 style="margin-bottom:6px;">西医促排 + 曙光医院中医调理</h3>
+            <p style="font-size:13.3px;color:var(--text-secondary);">单靠西医卵巢反应差可能促不起来，单靠中医调理时间太慢耗不起。王主任亲自引荐<strong>上海曙光医院资深中医主任</strong>，通过补肾益气养血的中药协同减缓衰退。</p>
+          </article>
+
+          <article class="sub-card">
+            <span class="advice-tag tag-amber">日常抗衰辅助</span>
+            <h3 style="margin-bottom:6px;">规范补充辅酶 Q10 与 DHEA</h3>
+            <p style="font-size:13.3px;color:var(--text-secondary);">如同<strong>“涂防晒霜”</strong>，不可能把已经衰老的卵巢逆转年轻，但可以帮助改善卵泡微环境，让卵巢走下坡路的速度慢一点。家中已有可继续规律服用。</p>
+          </article>
+
+          <article class="sub-card">
+            <span class="advice-tag tag-blue">跨科用药核查</span>
+            <h3 style="margin-bottom:6px;">偏头痛止痛药需咨询专科医生</h3>
+            <p style="font-size:13.3px;color:var(--text-secondary);">生殖科不跨科评估神经内科用药。<strong>务必仔细查阅药品说明书或咨询开药专科医生</strong>，明确备孕期及孕早期的禁用/慎用等级。</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 全周期行动清单 (Checklist)                          -->
+    <!-- ========================================================= -->
+    <div class="tab-panel" id="panel-actions">
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">✓</span>全周期行动清单（点击勾选自动保存）</h2>
+          <div class="progress-wrap">
+            <span class="progress-text" id="progressText">已完成 0 / 12</span>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <button class="reset-btn" id="resetBtn">重置</button>
+          </div>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-header">
+            <span class="phase-title">阶段一 · 微信建联与公众号准备</span>
+            <span class="phase-badge tag-rose">已完成 / 立即核对</span>
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t1" />
+              <div class="task-content">
+                <span class="task-title">向王瑶主任发送真实姓名「安雪梅」</span>
+                <p class="task-detail">方便主任备注建档并拉入中医群（注意：主任个人微信不回诊，问诊走「好大夫在线」）。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t2" />
+              <div class="task-content">
+                <span class="task-title">添加小助理进病友群 + 关注「9院IVF」与「上海第九人民医院」</span>
+                <p class="task-detail">用于日常挂号、缴费、查看就诊流程与病友经验参考。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t3" />
+              <div class="task-content">
+                <span class="task-title">对接曙光医院中医主任，预约中药调理</span>
+                <p class="task-detail">确认中医主任出诊时间，尽快挂号开具补肾养血调理中药。</p>
+              </div>
+            </li>
           </ul>
         </div>
 
-        <div class="ref-card">
-          <h4>线上沟通渠道分工</h4>
-          <ul>
-            <li><strong>王主任微信</strong>：仅用于实名备注与拉中医群，不回复问诊</li>
-            <li><strong>好大夫在线</strong>：专业病情与用药咨询</li>
-            <li><strong>小助理 / 病友群</strong>：流程答疑与经验参考</li>
+        <div class="phase-block">
+          <div class="phase-header">
+            <span class="phase-title">阶段二 · 本周六（12/12）上午夫妻全套术前体检</span>
+            <span class="phase-badge tag-amber">本周六重点执行</span>
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t4" />
+              <div class="task-content">
+                <span class="task-title">新门诊 1 楼：夫妻双方空腹抽血 + 尿常规</span>
+                <p class="task-detail">血常规、血型、肝肾功、空腹血糖、凝血、传染病四项、女方 AMH 及尿常规（仅限周六上午）。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t5" />
+              <div class="task-content">
+                <span class="task-title">3 号楼 6 楼分子诊断室：夫妻双方抽常规染色体血</span>
+                <p class="task-detail">需 <strong>21 个工作日</strong>出报告，当天务必第一时间完成，回执单留好（届时在新门诊一楼便民中心取）。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t6" />
+              <div class="task-content">
+                <span class="task-title">女方专项：新门诊 2 楼心电图 + 6 楼南一区 B 超/分泌物/TCT</span>
+                <p class="task-detail">周六心电图在<strong>新门诊 2 楼</strong>（当场拿报告）；分泌物（衣支淋/白带）采样后自行送至 <strong>1 楼检验科</strong>。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t7" />
+              <div class="task-content">
+                <span class="task-title">男方专项：6 楼中间精液全套检查（提前禁欲 2–7 天）</span>
+                <p class="task-detail">周六 8:30–15:00，必须九院辅助生殖科检查；1 周后在 7 楼自助机打印报告。</p>
+              </div>
+            </li>
           </ul>
         </div>
 
-        <div class="ref-card">
-          <h4>进周必带材料清单</h4>
-          <ul>
-            <li>结婚证（原件 + 复印件）</li>
-            <li>夫妻双方身份证（原件 + 复印件）</li>
-            <li>双方完整术前体检及染色体报告</li>
+        <div class="phase-block">
+          <div class="phase-header">
+            <span class="phase-title">阶段三 · 日常调理与报告追踪</span>
+            <span class="phase-badge tag-teal">每日坚持</span>
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t8" />
+              <div class="task-content">
+                <span class="task-title">规律服用辅酶 Q10 + DHEA + 曙光医院中药</span>
+                <p class="task-detail">每日按时补充抗氧化营养素并配合中药调理，早睡不熬夜。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t9" />
+              <div class="task-content">
+                <span class="task-title">核查偏头痛止痛药的备孕/孕期安全性</span>
+                <p class="task-detail">查看药品说明书或咨询神经内科医生，确认安全用药方案。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t10" />
+              <div class="task-content">
+                <span class="task-title">分批取齐全部体检报告（1 周取精液/TCT，21 工作日取染色体）</span>
+                <p class="task-detail">核对所有纸质报告无遗漏，汇总收入家庭医疗档案袋。</p>
+              </div>
+            </li>
           </ul>
         </div>
-      </div>
-    </section>
+
+        <div class="phase-block">
+          <div class="phase-header">
+            <span class="phase-title">阶段四 · 7 楼建档与月经期进周</span>
+            <span class="phase-badge tag-blue">报告齐备后启动</span>
+          </div>
+          <ul class="task-list">
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t11" />
+              <div class="task-content">
+                <span class="task-title">备齐双证复印件 + 电子亮证，夫妻同赴 7 楼建档</span>
+                <p class="task-detail">2 本结婚证均复印登记员页+照片页；双方身份证正反面复印；支付宝/随申办绑定电子结婚证；医生审报告后 7 楼录指纹拍照建档。</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" data-id="t12" />
+              <div class="task-content">
+                <span class="task-title">女方月经第 3 天（2–4 天）复诊抽血 + B 超，正式进周用药</span>
+                <p class="task-detail">建档完成后，月经见红起算第 2–4 天来院评估基础卵泡并启动促排。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: 医疗档案库 (Structured Long-term Archive)           -->
+    <!-- ========================================================= -->
+    <div class="tab-panel" id="panel-archive">
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">📁</span>分类医疗档案索引（持续更新）</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="archive-card">
+            <h4>🧪 01 · 关键检验与指标档案</h4>
+            <ul>
+              <li><strong>AMH（长海医院历史）</strong>：<code>0.019 ng/mL</code>（极低储备）<span class="status-dot st-done">已归档</span></li>
+              <li><strong>九院女方全套术前体检</strong>：计划 2026-12-12 抽血/B超/TCT/心电图 <span class="status-dot st-pending">待检</span></li>
+              <li><strong>九院男方全套术前体检</strong>：计划 2026-12-12 抽血/精液/尿常规 <span class="status-dot st-pending">待检</span></li>
+              <li><strong>夫妻常规染色体</strong>：预计抽血后 21 个工作日出结果（终身有效）<span class="status-dot st-pending">待检</span></li>
+            </ul>
+          </div>
+
+          <div class="archive-card">
+            <h4>💊 02 · 用药与营养干预档案</h4>
+            <ul>
+              <li><strong>辅酶 Q10 + DHEA</strong>：每日口服，辅助保护卵巢功能 <span class="status-dot st-done">执行中</span></li>
+              <li><strong>曙光医院中药方剂</strong>：中西医结合补肾养血调理 <span class="status-dot st-pending">待开方</span></li>
+              <li><strong>既往孕酮类药物（长海）</strong>：仅催经不促卵，后续遵九院医嘱 <span class="status-dot st-done">已记录</span></li>
+              <li><strong>偏头痛止痛药</strong>：需向神经内科确认备孕/孕期安全性 <span class="status-dot st-pending">待核查</span></li>
+            </ul>
+          </div>
+
+          <div class="archive-card">
+            <h4>🏥 03 · 医院、医生与沟通渠道档案</h4>
+            <ul>
+              <li><strong>上海九院辅助生殖科</strong>：瞿溪路 500 号 · 王瑶主任（6 楼南一区）</li>
+              <li><strong>线上问诊与群组</strong>：好大夫在线（病情咨询）/ 微信小助理（病友群）/ 主任微信（仅实名建档与拉群）</li>
+              <li><strong>上海曙光医院（中医）</strong>：由王瑶主任拉群引荐，协同中药调理</li>
+              <li><strong>官方公众号</strong>：<code>9院IVF</code>、<code>上海第九人民医院</code></li>
+            </ul>
+          </div>
+
+          <div class="archive-card">
+            <h4>📄 04 · 纸质原件与院方通知存档</h4>
+            <ul>
+              <li><strong>2026-11-30</strong>：王瑶主任初诊面诊录音 #4 &amp; #5 纪要 <span class="status-dot st-done">已整理</span></li>
+              <li><strong>2026-12-07</strong>：《初诊病人注意事项》体检详情单原件 <span class="status-dot st-done">已录入</span></li>
+              <li><strong>建档证件套组</strong>：2 本结婚证（原+复）、双身份证（原+复）、电子亮证 <span class="status-dot st-pending">待备齐</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <footer class="footer">
-      本页面根据面诊录音整理，仅供家庭内部核对与执行参考；具体用药剂量与诊疗方案请严格以主诊医生最新医嘱为准。
+      家庭医疗档案总库（GitHub Pages 自动同步）· 仅供内部查阅与执行核对，具体诊疗与用药请严格以医生最新医嘱为准。
     </footer>
-  </div>
+  </main>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'jiuyuan_ivf_checklist_v1';
+      // Tab switching
+      const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+      const panels = {
+        checkup: document.getElementById('panel-checkup'),
+        consult: document.getElementById('panel-consult'),
+        actions: document.getElementById('panel-actions'),
+        archive: document.getElementById('panel-archive')
+      };
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach((b) => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+          Object.entries(panels).forEach(([key, el]) => {
+            el.classList.toggle('active', key === target);
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Checklist persistence
+      const STORAGE_KEY = 'jiuyuan_medical_archive_checklist_v2';
       const checkboxes = Array.from(document.querySelectorAll('.task-checkbox'));
       const progressText = document.getElementById('progressText');
       const progressFill = document.getElementById('progressFill');
       const resetBtn = document.getElementById('resetBtn');
 
       function loadState() {
-        try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        } catch {
-          return {};
-        }
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+        catch { return {}; }
       }
 
       function saveState(state) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {
-          // ignore storage quota errors
-        }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        catch {}
       }
 
       function updateUI() {
@@ -912,16 +1101,13 @@
 
       const saved = loadState();
       checkboxes.forEach((cb) => {
-        if (saved[cb.dataset.id]) {
-          cb.checked = true;
-        }
+        if (saved[cb.dataset.id]) cb.checked = true;
         cb.addEventListener('change', () => {
           const current = loadState();
           current[cb.dataset.id] = cb.checked;
           saveState(current);
           updateUI();
         });
-        // Allow clicking the entire row to toggle checkbox
         const item = cb.closest('.task-item');
         item.addEventListener('click', (e) => {
           if (e.target !== cb) {
