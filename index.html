@@ -541,17 +541,221 @@
     }
     .st-done { background: var(--brand-teal-light); color: var(--brand-teal); }
     .st-pending { background: var(--alert-amber-bg); color: var(--alert-amber); }
+    .st-active { background: var(--alert-rose-bg); color: var(--alert-rose); }
+
+    /* Whole Picture Overview (Home Tab) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card.clickable {
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .kpi-card.clickable:hover {
+      border-color: var(--brand-teal);
+      transform: translateY(-1px);
+    }
+
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
+    .kpi-val { font-size: 19px; font-weight: 750; color: var(--text-primary); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+    .kpi-val.rose { color: var(--alert-rose); }
+    .kpi-val.teal { color: var(--brand-teal); }
+    .kpi-val.amber { color: var(--alert-amber); }
+    .kpi-sub { font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
+
+    /* 6-Stage Medical Journey Roadmap */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .stage-node {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 13px 12px;
+      background: #FFFFFF;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .stage-node.done {
+      background: var(--brand-teal-light);
+      border-color: var(--brand-teal-border);
+    }
+
+    .stage-node.current {
+      background: linear-gradient(180deg, #FFF1F2 0%, #FFFFFF 100%);
+      border: 1.5px solid #FB7185;
+      box-shadow: 0 2px 10px rgba(225, 29, 72, 0.08);
+    }
+
+    .stage-node.future {
+      background: #F8FAFC;
+      border-style: dashed;
+    }
+
+    .stage-step {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stage-node.done .stage-step { color: var(--brand-teal); }
+    .stage-node.current .stage-step { color: var(--alert-rose); }
+
+    .stage-name {
+      font-size: 13.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+    }
+
+    .stage-desc {
+      font-size: 11.8px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Category Directory Cards */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .cat-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cat-card:hover {
+      border-color: var(--brand-teal);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .cat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cat-title {
+      font-size: 15.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-arrow {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--brand-teal);
+    }
+
+    .cat-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .cat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-tag {
+      font-size: 11.5px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Timeline List */
+    .log-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 15px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      font-size: 13.2px;
+    }
+
+    .log-item.upcoming {
+      background: #FFFDF7;
+      border-color: var(--alert-amber-border);
+    }
+
+    .log-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      min-width: 92px;
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+
+    .log-body { flex: 1; color: var(--text-secondary); }
+    .log-body strong { color: var(--text-primary); }
 
     .footer {
       text-align: center; font-size: 12.5px; color: var(--text-muted);
       margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-light);
     }
 
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 820px) {
-      .sat-alert-grid, .two-col, .three-col, .metrics-grid { grid-template-columns: 1fr; }
+      .sat-alert-grid, .two-col, .three-col, .metrics-grid, .cat-grid { grid-template-columns: 1fr; }
       .header-card { padding: 22px 18px; }
       .section { padding: 20px 16px; }
       .data-table { display: block; overflow-x: auto; }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid, .roadmap-grid { grid-template-columns: 1fr; }
+      .log-item { flex-direction: column; gap: 4px; }
     }
 
     @media print {
@@ -572,7 +776,10 @@
         <span>医院就诊与医疗档案总库</span>
       </div>
       <div class="tab-nav" role="tablist">
-        <button class="tab-btn active" data-tab="checkup" role="tab" aria-selected="true">
+        <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">
+          全景总览
+        </button>
+        <button class="tab-btn" data-tab="checkup" role="tab" aria-selected="false">
           周六体检详情 <span class="tab-pill-badge">12/12</span>
         </button>
         <button class="tab-btn" data-tab="consult" role="tab" aria-selected="false">
@@ -605,9 +812,192 @@
     </header>
 
     <!-- ========================================================= -->
+    <!-- TAB 0: 全景总览 (Whole Picture Home Dashboard)             -->
+    <!-- ========================================================= -->
+    <div class="tab-panel active" id="panel-overview">
+
+      <!-- 4 Executive KPI Cards -->
+      <section class="kpi-grid" aria-label="医疗进展核心快照">
+        <div class="kpi-card clickable" data-goto="checkup">
+          <div class="kpi-label">当前所处阶段</div>
+          <div class="kpi-val rose">02 · 术前体检</div>
+          <div class="kpi-sub">下一节点：<strong>本周六 12/12 上午</strong>九院夫妻体检 →</div>
+        </div>
+        <div class="kpi-card clickable" data-goto="consult">
+          <div class="kpi-label">核心基准指标</div>
+          <div class="kpi-val amber">AMH 0.019</div>
+          <div class="kpi-sub">极低储备（常规 &lt;1.2 即低下），窗口期约 1–2 年 →</div>
+        </div>
+        <div class="kpi-card clickable" data-goto="archive">
+          <div class="kpi-label">协同医疗体系</div>
+          <div class="kpi-val teal">九院 + 曙光</div>
+          <div class="kpi-sub">西医促排（王瑶主任）+ 中医调理 + Q10/DHEA →</div>
+        </div>
+        <div class="kpi-card clickable" data-goto="actions">
+          <div class="kpi-label">全周期清单进度</div>
+          <div class="kpi-val" id="homeProgressVal">0 / 12</div>
+          <div class="kpi-sub">点击进入逐项勾选与进度管理 →</div>
+        </div>
+      </section>
+
+      <!-- 6-Stage Medical Journey Whole Picture -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">🗺️</span>全周期就诊路线全景图（Whole Picture）</h2>
+          <span class="loc-badge teal">6 个阶段 · 当前处于阶段 2</span>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="stage-node done">
+            <div class="stage-step"><span>STAGE 01</span><span>已完成</span></div>
+            <div class="stage-name">初诊与定案</div>
+            <div class="stage-desc">11/30 九院王瑶主任面诊，明确中西医结合 + 抢时间启动 IVF。</div>
+          </div>
+
+          <div class="stage-node current" style="cursor:pointer;" data-goto="checkup">
+            <div class="stage-step"><span>STAGE 02</span><span>本周六</span></div>
+            <div class="stage-name">夫妻术前体检</div>
+            <div class="stage-desc">12/12 上午完成双方抽血、染色体、精液、B超、心电图与 TCT。</div>
+          </div>
+
+          <div class="stage-node">
+            <div class="stage-step"><span>STAGE 03</span><span>约 1 个月</span></div>
+            <div class="stage-name">等报告 &amp; 调理</div>
+            <div class="stage-desc">等待染色体（21 工作日），同步曙光中医开方 + Q10/DHEA。</div>
+          </div>
+
+          <div class="stage-node">
+            <div class="stage-step"><span>STAGE 04</span><span>待推进</span></div>
+            <div class="stage-name">7 楼夫妻建档</div>
+            <div class="stage-desc">带齐双证原件复印件、电子亮证与全部报告，医生审核后录指纹。</div>
+          </div>
+
+          <div class="stage-node future">
+            <div class="stage-step"><span>STAGE 05</span><span>进周</span></div>
+            <div class="stage-name">促排 &amp; 取卵精</div>
+            <div class="stage-desc">月经第 2–4 天复诊启动促排，监测卵泡后安排取卵与男方取精。</div>
+          </div>
+
+          <div class="stage-node future">
+            <div class="stage-step"><span>STAGE 06</span><span>后续</span></div>
+            <div class="stage-name">胚胎 &amp; 移植</div>
+            <div class="stage-desc">胚胎培养评估、制定移植方案与后续随访保胎归档。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categorized Archive Directory -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">🗂️</span>医疗档案分类导航（点击进入各模块）</h2>
+        </div>
+
+        <div class="cat-grid">
+          <div class="cat-card" data-goto="checkup">
+            <div>
+              <div class="cat-top">
+                <div class="cat-title">🔬 检查指南与化验动线</div>
+                <span class="cat-arrow">查看详情 →</span>
+              </div>
+              <p class="cat-desc" style="margin-top:6px;">收录九院《初诊病人注意事项》全套体检项、<strong>本周六（12/12）院内楼层路线</strong>（含周六心电图改新门诊 2 楼提醒）、取报告周期及建档证件要求。</p>
+            </div>
+            <div class="cat-tags">
+              <span class="cat-tag">本周六 12/12 重点</span>
+              <span class="cat-tag">染色体 21 工作日</span>
+              <span class="cat-tag">6 楼南一区</span>
+            </div>
+          </div>
+
+          <div class="cat-card" data-goto="consult">
+            <div>
+              <div class="cat-top">
+                <div class="cat-title">🩺 面诊纪要与专家建议</div>
+                <span class="cat-arrow">查看详情 →</span>
+              </div>
+              <p class="cat-desc" style="margin-top:6px;">按时间线归档历次专家面诊录音整理与医学核心判断。已收录 2026-11-30 九院王瑶主任初诊纪要，后续持续追加曙光中医与复诊记录。</p>
+            </div>
+            <div class="cat-tags">
+              <span class="cat-tag">九院 · 王瑶主任</span>
+              <span class="cat-tag">AMH 0.019</span>
+              <span class="cat-tag">中西医结合</span>
+            </div>
+          </div>
+
+          <div class="cat-card" data-goto="actions">
+            <div>
+              <div class="cat-top">
+                <div class="cat-title">✅ 全周期行动与待办清单</div>
+                <span class="cat-arrow">去勾选 →</span>
+              </div>
+              <p class="cat-desc" style="margin-top:6px;">将建联、本周六体检 4 大必跑站点、日常调理、分批取报告、7 楼建档与月经期进周拆解为 12 项可执行 Checklist，自动本地记录进度。</p>
+            </div>
+            <div class="cat-tags">
+              <span class="cat-tag">4 大阶段</span>
+              <span class="cat-tag">12 项任务</span>
+              <span class="cat-tag">实时进度条</span>
+            </div>
+          </div>
+
+          <div class="cat-card" data-goto="archive">
+            <div>
+              <div class="cat-top">
+                <div class="cat-title">📁 长期医疗档案与索引库</div>
+                <span class="cat-arrow">查看档案 →</span>
+              </div>
+              <p class="cat-desc" style="margin-top:6px;">长期沉淀所有医院相关资料的结构化目录：关键检验指标、用药与营养记录（Q10/DHEA/中药/偏头痛药核查）、医院科室通讯录及证件原件清单。</p>
+            </div>
+            <div class="cat-tags">
+              <span class="cat-tag">检验报告库</span>
+              <span class="cat-tag">用药记录</span>
+              <span class="cat-tag">医院通讯录</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chronological Medical Timeline -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">📅</span>近期就医时间轴与归档动态</h2>
+        </div>
+
+        <ul class="log-list">
+          <li class="log-item upcoming">
+            <span class="log-date">🔜 2026-12-12</span>
+            <div class="log-body">
+              <strong>【即将执行 · 本周六上午】上海九院夫妻全套术前体检</strong><br/>
+              空腹到院（新门诊 1F 抽血/尿检 → 3号楼 6F 染色体 → 新门诊 2F 心电图 → 6F 南一区女方 B 超/分泌物 → 6F 中间男方精液）。
+            </div>
+          </li>
+          <li class="log-item upcoming">
+            <span class="log-date">🔜 待预约</span>
+            <div class="log-body">
+              <strong>【协同调理】上海曙光医院中医主任首诊 + 神经内科用药核查</strong><br/>
+              经王瑶主任拉群对接中医出诊时间开具调理中药；同步确认偏头痛止痛药的备孕/孕期安全性。
+            </div>
+          </li>
+          <li class="log-item">
+            <span class="log-date">📌 2026-12-07</span>
+            <div class="log-body">
+              <strong>【已归档】录入九院《初诊病人注意事项》并升级全景医疗档案库</strong><br/>
+              完整整理夫妻体检项目、院内楼层动线、报告领取周期、电子结婚证亮证与 7 楼建档要求。
+            </div>
+          </li>
+          <li class="log-item">
+            <span class="log-date">✅ 2026-11-30</span>
+            <div class="log-body">
+              <strong>【已归档】上海九院辅助生殖科王瑶主任初诊面诊</strong><br/>
+              确认卵巢储备现状（AMH 0.019 ng/mL），确立中西医结合与立即启动试管的核心方案。
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
     <!-- TAB 1: 周六体检详情 (初诊病人注意事项)                      -->
     <!-- ========================================================= -->
-    <div class="tab-panel active" id="panel-checkup">
+    <div class="tab-panel" id="panel-checkup">
 
       <!-- Saturday Urgent Callout -->
       <div class="sat-alert">
@@ -1045,24 +1435,32 @@
       // Tab switching
       const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
       const panels = {
+        overview: document.getElementById('panel-overview'),
         checkup: document.getElementById('panel-checkup'),
         consult: document.getElementById('panel-consult'),
         actions: document.getElementById('panel-actions'),
         archive: document.getElementById('panel-archive')
       };
 
-      tabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.tab;
-          tabBtns.forEach((b) => {
-            b.classList.toggle('active', b === btn);
-            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-          });
-          Object.entries(panels).forEach(([key, el]) => {
-            el.classList.toggle('active', key === target);
-          });
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+      function switchTab(target) {
+        if (!panels[target]) return;
+        tabBtns.forEach((b) => {
+          const isMatch = b.dataset.tab === target;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
         });
+        Object.entries(panels).forEach(([key, el]) => {
+          el.classList.toggle('active', key === target);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('[data-goto]').forEach((el) => {
+        el.addEventListener('click', () => switchTab(el.dataset.goto));
       });
 
       // Checklist persistence
@@ -1070,6 +1468,7 @@
       const checkboxes = Array.from(document.querySelectorAll('.task-checkbox'));
       const progressText = document.getElementById('progressText');
       const progressFill = document.getElementById('progressFill');
+      const homeProgressVal = document.getElementById('homeProgressVal');
       const resetBtn = document.getElementById('resetBtn');
 
       function loadState() {
@@ -1097,6 +1496,9 @@
         const pct = total > 0 ? Math.round((done / total) * 100) : 0;
         progressText.textContent = `已完成 ${done} / ${total}`;
         progressFill.style.width = `${pct}%`;
+        if (homeProgressVal) {
+          homeProgressVal.textContent = `${done} / ${total} 项`;
+        }
       }
 
       const saved = loadState();
